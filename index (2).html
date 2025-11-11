@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canva + IA para Docentes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+        
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            position: relative;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        h2 {
+            color: #764ba2;
+            font-size: 38px;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #667eea;
+            font-size: 28px;
+            margin: 20px 0 15px 0;
+        }
+        
+        p, li {
+            font-size: 22px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        
+        .subtitle {
+            font-size: 26px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        ul {
+            margin-left: 30px;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .emoji {
+            font-size: 40px;
+            margin-right: 10px;
+        }
+        
+        .box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .tip {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+        }
+        
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .center-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .big-emoji {
+            font-size: 120px;
+            margin: 20px 0;
+        }
+        
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .content-scroll {
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 10px;
+        }
+        
+        .content-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .content-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .content-scroll::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+        
+        strong {
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Portada -->
+        <div class="slide active">
+            <div class="center-content">
+                <div class="big-emoji">🎨</div>
+                <h1>Canva + IA</h1>
+                <p class="subtitle">Herramientas Mágicas para Infantil y Primaria</p>
+                <p style="font-size: 20px; color: #666; margin-top: 30px;">Curso de Formación Docente • Andalucía</p>
+            </div>
+            <div class="slide-number">1 / 25</div>
+        </div>
+
+        <!-- Slide 2: ¿Qué es Canva? -->
+        <div class="slide">
+            <h2>¿Qué es Canva? 🤔</h2>
+            <div class="content-scroll">
+                <div class="box">
+                    <p><strong>Canva es tu varita mágica digital</strong> para crear materiales educativos sin necesidad de ser diseñador.</p>
+                </div>
+                
+                <h3>¿Por qué es perfecta para docentes?</h3>
+                <ul>
+                    <li>✅ <strong>Súper fácil de usar</strong> - Arrastrar y soltar</li>
+                    <li>✅ <strong>Miles de plantillas educativas</strong> - Fichas, carteles, diplomas...</li>
+                    <li>✅ <strong>Gratis para docentes</strong> - Canva for Education</li>
+                    <li>✅ <strong>Todo en un mismo sitio</strong> - Diseño, fotos, IA, vídeo...</li>
+                    <li>✅ <strong>Funciona en cualquier dispositivo</strong> - Ordenador, tablet, móvil</li>
+                </ul>
+                
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Si tienes correo educativo (@edu, @juntadeandalucia...), puedes activar <span class="highlight">Canva for Education GRATIS</span> con funciones premium.
+                </div>
+            </div>
+            <div class="slide-number">2 / 25</div>
+        </div>
+
+        <!-- Slide 3: Canva for Education -->
+        <div class="slide">
+            <h2>Activar Canva for Education 🎓</h2>
+            <div class="content-scroll">
+                <h3><span class="step-number">1</span> Registro</h3>
+                <p>Ve a <strong>canva.com/education</strong></p>
+                
+                <h3><span class="step-number">2</span> Verificar tu correo educativo</h3>
+                <p>Usa tu email @juntadeandalucia.es o institucional</p>
+                
+                <h3><span class="step-number">3</span> Verificación automática</h3>
+                <p>Canva detecta automáticamente que eres docente (en 1-2 días)</p>
+                
+                <div class="box">
+                    <h3>¿Qué ganas con la versión Education?</h3>
+                    <ul>
+                        <li>🎨 Todas las plantillas premium</li>
+                        <li>🤖 Generador de imágenes IA ilimitado</li>
+                        <li>📚 Biblioteca de recursos educativos</li>
+                        <li>👥 Crear aulas virtuales con tus alumnos</li>
+                        <li>☁️ 1TB de almacenamiento</li>
+                    </ul>
+                </div>
+                
+                <div class="warning">
+                    <strong>⚠️ Importante:</strong> Si no tienes correo educativo verificable, la versión gratuita normal también es muy potente (50 créditos IA/mes).
+                </div>
+            </div>
+            <div class="slide-number">3 / 25</div>
+        </div>
+
+        <!-- Slide 4: Interfaz básica -->
+        <div class="slide">
+            <h2>Conociendo la Interfaz 🖥️</h2>
+            <div class="content-scroll">
+                <div class="grid">
+                    <div class="card">
+                        <h3>Menú lateral izquierdo</h3>
+                        <ul style="font-size: 18px;">
+                            <li><strong>Diseño:</strong> Plantillas</li>
+                            <li><strong>Elementos:</strong> Formas, líneas, stickers</li>
+                            <li><strong>Texto:</strong> Añadir títulos y párrafos</li>
+                            <li><strong>Cargas:</strong> Tus fotos/archivos</li>
+                            <li><strong>Fotos:</strong> Banco de imágenes</li>
+                            <li><strong>Apps:</strong> Herramientas extra</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Área de trabajo central</h3>
+                        <ul style="font-size: 18px;">
+                            <li>Tu lienzo de diseño</li>
+                            <li>Arrastra y coloca elementos</li>
+                            <li>Redimensiona con esquinas</li>
+                            <li>Barra superior: herramientas rápidas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tip">
+                    <strong>💡 Truco para principiantes:</strong> Empieza SIEMPRE con una plantilla. Busca "ficha infantil", "cartel primaria", "diploma escolar"... ¡y luego personaliza!
+                </div>
+                
+                <div class="box">
+                    <h3>Primeros pasos recomendados:</h3>
+                    <p><span class="step-number">1</span> Busca plantilla → <span class="step-number">2</span> Cambia textos → <span class="step-number">3</span> Cambia colores → <span class="step-number">4</span> Añade tu toque personal → <span class="step-number">5</span> ¡Descarga!</p>
+                </div>
+            </div>
+            <div class="slide-number">4 / 25</div>
+        </div>
+
+        <!-- Slide 5: IA en Canva -->
+        <div class="slide">
+            <h2>La Magia de la IA en Canva ✨</h2>
+            <div class="content-scroll">
+                <p style="font-size: 24px; color: #667eea; font-weight: bold; margin-bottom: 20px;">Canva tiene VARIAS herramientas de Inteligencia Artificial integradas:</p>
+                
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3>🎨 Text to Image (Texto a Imagen)</h3>
+                    <p>Crea ilustraciones escribiendo lo que imaginas</p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3>✏️ Magic Write (Escritura Mágica)</h3>
+                    <p>Genera textos, historias, descripciones automáticamente</p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3>🖼️ Magic Edit (Edición Mágica)</h3>
+                    <p>Borra objetos de fotos o añade elementos</p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3>🔄 Magic Expand (Expandir Imagen)</h3>
+                    <p>Agranda una foto más allá de sus bordes</p>
+                </div>
+                
+                <div class="card">
+                    <h3>🎬 Magic Design (Diseño Instantáneo)</h3>
+                    <p>Sube contenido y crea diseños automáticos</p>
+                </div>
+            </div>
+            <div class="slide-number">5 / 25</div>
+        </div>
+
+        <!-- Slide 6: Text to Image paso a paso -->
+        <div class="slide">
+            <h2>Text to Image: Crear Ilustraciones 🎨</h2>
+            <div class="content-scroll">
+                <h3>¿Cómo funciona?</h3>
+                <p>Escribes una descripción → La IA genera una imagen única para ti</p>
+                
+                <div class="box">
+                    <h3>Paso a paso:</h3>
+                    <p><span class="step-number">1</span> Abre Canva y crea un diseño</p>
+                    <p><span class="step-number">2</span> Menú izquierdo → <strong>Aplicaciones</strong></p>
+                    <p><span class="step-number">3</span> Busca <strong>"Text to Image"</strong> o "Texto a imagen"</p>
+                    <p><span class="step-number">4</span> Escribe tu descripción en español</p>
+                    <p><span class="step-number">5</span> Elige estilo: foto, dibujo, acuarela, 3D...</p>
+                    <p><span class="step-number">6</span> Dale a <strong>"Crear imagen"</strong></p>
+                    <p><span class="step-number">7</span> Espera 10-15 segundos</p>
+                    <p><span class="step-number">8</span> ¡Arrastra la imagen a tu diseño!</p>
+                </div>
+                
+                <div class="tip">
+                    <strong>💡 Consejo:</strong> Genera 3-4 versiones de la misma descripción. La IA te dará opciones diferentes cada vez.
+                </div>
+            </div>
+            <div class="slide-number">6 / 25</div>
+        </div>
+
+        <!-- Slide 7: Ejemplos prácticos infantil -->
+        <div class="slide">
+            <h2>Ejemplos para INFANTIL 👶</h2>
+            <div class="content-scroll">
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3>Ejemplo 1: Personaje para cuento</h3>
+                    <p><strong>Descripción:</strong> "Un conejito amigable con una zanahoria, estilo ilustración infantil, colores pastel, tierno"</p>
+                    <p><strong>Estilo:</strong> Dibujo o Acuarela</p>
+                    <p><strong>Uso:</strong> Protagonista de cuentos, fichas de trabajo</p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3>Ejemplo 2: Objetos del aula</h3>
+                    <p><strong>Descripción:</strong> "Una mochila escolar roja, estilo dibujo simple para niños, fondo blanco"</p>
+                    <p><strong>Estilo:</strong> Dibujo</p>
+                    <p><strong>Uso:</strong> Vocabulario visual, rutinas, carteles</p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3>Ejemplo 3: Animales</h3>
+                    <p><strong>Descripción:</strong> "Una jirafa sonriente con cuello largo, estilo kawaii, muy colorida, para niños pequeños"</p>
+                    <p><strong>Estilo:</strong> 3D o Dibujo</p>
+                    <p><strong>Uso:</strong> Proyecto animales, decoración aula</p>
+                </div>
+                
+                <div class="warning">
+                    <strong>⚠️ Recuerda:</strong> Para infantil, siempre usa: <span class="highlight">colores vivos</span>, <span class="highlight">estilo simple</span>, <span class="highlight">elementos grandes</span>, <span class="highlight">expresiones amigables</span>.
+                </div>
+            </div>
+            <div class="slide-number">7 / 25</div>
+        </div>
+
+        <!-- Slide 8: Ejemplos prácticos primaria -->
+        <div class="slide">
+            <h2>Ejemplos para PRIMARIA 📚</h2>
+            <div class="content-scroll">
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3>Ejemplo 1: Ciencias Naturales</h3>
+                    <p><strong>Descripción:</strong> "Diagrama del sistema solar con todos los planetas, estilo educativo, etiquetas claras, fondo espacial"</p>
+                    <p><strong>Estilo:</strong> Foto o Concepto</p>
+                    <p><strong>Uso:</strong> Láminas explicativas, presentaciones</p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3>Ejemplo 2: Historia</h3>
+                    <p><strong>Descripción:</strong> "Cristóbal Colón en su barco La Santa María navegando, estilo ilustración histórica, detallado"</p>
+                    <p><strong>Estilo:</strong> Pintura o Foto</p>
+                    <p><strong>Uso:</strong> Líneas del tiempo, murales históricos</p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3>Ejemplo 3: Matemáticas</h3>
+                    <p><strong>Descripción:</strong> "Niños contando manzanas en una cesta, ilustración educativa colorida, números visibles"</p>
+                    <p><strong>Estilo:</strong> Dibujo</p>
+                    <p><strong>Uso:</strong> Problemas matemáticos, ejercicios visuales</p>
+                </div>
+                
+                <div class="tip">
+                    <strong>💡 Truco:</strong> Añade "estilo educativo" o "para niños de primaria" en tus descripciones para que sean más didácticas.
+                </div>
+            </div>
+            <div class="slide-number">8 / 25</div>
+        </div>
+
+        <!-- Slide 9: Escribir buenos prompts -->
+        <div class="slide">
+            <h2>Secretos de las Descripciones ✍️</h2>
+            <div class="content-scroll">
+                <h3>Fórmula mágica para buenas descripciones:</h3>
+                <div class="box">
+                    <p style="font-size: 24px; text-align: center; color: #667eea; font-weight: bold;">
+                        QUÉ + CÓMO + ESTILO + DETALLES
+                    </p>
+                </div>
+                
+                <div class="two-columns" style="grid-template-columns: 1fr; gap: 10px;">
+                    <div class="card" style="background: #ffe6e6;">
+                        <h3>❌ Descripción MALA:</h3>
+                        <p>"Un perro"</p>
+                        <p style="font-size: 16px; color: #666;">Muy vago, resultado impredecible</p>
+                    </div>
+                    
+                    <div class="card" style="background: #e6ffe6;">
+                        <h3>✅ Descripción BUENA:</h3>
+                        <p>"Un perro golden retriever jugando con una pelota en el parque, estilo ilustración infantil colorida, expresión alegre, fondo de árboles"</p>
+                        <p style="font-size: 16px; color: #666;">Específica, clara, con contexto</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 20px;">Palabras clave útiles:</h3>
+                <ul>
+                    <li><strong>Estilos:</strong> ilustración infantil, acuarela, dibujo animado, realista, kawaii, 3D</li>
+                    <li><strong>Colores:</strong> colores vivos, pastel, arcoíris, blanco y negro</li>
+                    <li><strong>Emociones:</strong> alegre, sonriente, amigable, tranquilo</li>
+                    <li><strong>Contexto:</strong> en el aula, en la naturaleza, fondo blanco</li>
+                </ul>
+            </div>
+            <div class="slide-number">9 / 25</div>
+        </div>
+
+        <!-- Slide 10: Estilos visuales -->
+        <div class="slide">
+            <h2>Eligiendo el Estilo Perfecto 🎭</h2>
+            <div class="content-scroll">
+                <div class="grid">
+                    <div class="card">
+                        <h3>📸 Foto</h3>
+                        <p>Realista, como una fotografía</p>
+                        <p><strong>Usa para:</strong> Ciencias, geografía, realidad</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>✏️ Dibujo</h3>
+                        <p>Ilustración tipo cómic o libro infantil</p>
+                        <p><strong>Usa para:</strong> Cuentos, personajes, fichas</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>🎨 Acuarela</h3>
+                        <p>Suave, artístico, colores difuminados</p>
+                        <p><strong>Usa para:</strong> Arte, poesía, ambiente tranquilo</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>🧊 3D</h3>
+                        <p>Volumen, personajes tipo Pixar</p>
+                        <p><strong>Usa para:</strong> Presentaciones modernas, impacto visual</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>🌟 Concepto</h3>
+                        <p>Artístico, imaginativo, creativo</p>
+                        <p><strong>Usa para:</strong> Portadas, pósters, inspiración</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>🖌️ Pintura</h3>
+                        <p>Clásico, elegante, histórico</p>
+                        <p><strong>Usa para:</strong> Historia, arte, cultura</p>
+                    </div>
+                </div>
+                
+                <div class="tip">
+                    <strong>💡 Recomendación:</strong> Para infantil y primaria, <span class="highlight">Dibujo y 3D</span> suelen funcionar mejor.
+                </div>
+            </div>
+            <div class="slide-number">10 / 25</div>
+        </div>
+
+        <!-- Slide 11: Magic Write -->
+        <div class="slide">
+            <h2>Magic Write: Tu Asistente de Escritura ✍️</h2>
+            <div class="content-scroll">
+                <h3>¿Qué hace Magic Write?</h3>
+                <p>Genera textos automáticamente: cuentos, descripciones, ideas, listas...</p>
+                
+                <div class="box">
+                    <h3>Cómo usarlo:</h3>
+                    <p><span class="step-number">1</span> Crea un diseño con cuadro de texto</p>
+                    <p><span class="step-number">2</span> En un cuadro vacío, escribe <strong>"/"</strong></p>
+                    <p><span class="step-number">3</span> Aparecerá el menú → Selecciona <strong>"Redactar con Magic Write"</strong></p>
+                    <p><span class="step-number">4</span> Escribe tu petición</p>
+                    <p><span class="step-number">5</span> La IA genera el texto</p>
+                </div>
+                
+                <h3>Ejemplos prácticos para el aula:</h3>
+                <ul>
+                    <li><strong>"Escribe un cuento corto sobre una ardilla que aprende a compartir"</strong></li>
+                    <li><strong>"Dame 5 actividades de psicomotricidad para niños de 4 años"</strong></li>
+                    <li><strong>"Crea una adivinanza sobre el sol para primaria"</strong></li>
+                    <li><strong>"Escribe una carta de bienvenida para las familias"</strong></li>
+                    <li><strong>"Lista de normas de clase divertidas para infantil"</strong></li>
+                </ul>
+                
+                <div class="warning">
+                    <strong>⚠️ Importante:</strong> SIEMPRE revisa y adapta el texto generado. La IA es un punto de partida, ¡tú eres el experto educativo!
+                </div>
+            </div>
+            <div class="slide-number">11 / 25</div>
+        </div>
+
+        <!-- Slide 12: Casos de uso combinados -->
+        <div class="slide">
+            <h2>Combinando IA: Proyectos Completos 🚀</h2>
+            <div class="content-scroll">
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3>Proyecto 1: Cuento Ilustrado</h3>
+                    <p><span class="step-number">1</span> <strong>Magic Write:</strong> "Escribe un cuento sobre un dragón que tiene miedo del fuego"</p>
+                    <p><span class="step-number">2</span> <strong>Text to Image:</strong> Genera ilustraciones del dragón, el bosque, otros personajes</p>
+                    <p><span class="step-number">3</span> Crea un libro desplegable con plantilla de Canva</p>
+                    <p><strong>Resultado:</strong> Cuento personalizado en 15 minutos</p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 15px;">
+                    <h3>Proyecto 2: Ficha de Trabajo</h3>
+                    <p><span class="step-number">1</span> Busca plantilla "Ficha educativa"</p>
+                    <p><span class="step-number">2</span> <strong>Text to Image:</strong> Crea imágenes específicas (ej: 5 frutas diferentes)</p>
+                    <p><span class="step-number">3</span> <strong>Magic Write:</strong> "Dame instrucciones claras para contar frutas, nivel 5 años"</p>
+                    <p><strong>Resultado:</strong> Ficha única y adaptada</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Proyecto 3: Cartel del Aula</h3>
+                    <p><span class="step-number">1</span> Plantilla de "Póster educativo"</p>
+                    <p><span class="step-number">2</span> <strong>Text to Image:</strong> "Niños diversos lavándose las manos, estilo ilustración alegre"</p>
+                    <p><span class="step-number">3</span> Añade texto con tipografías grandes y claras</p>
+                    <p><strong>Resultado:</strong> Cartel de rutinas personalizado</p>
+                </div>
+            </div>
+            <div class="slide-number">12 / 25</div
